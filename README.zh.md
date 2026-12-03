@@ -30,11 +30,15 @@
 
 ## 快速开始
 
+**Windows 直接下载安装包**：[最新版本](https://github.com/alexeulabs/dsh-red/releases/latest)。安装包未签名，首次运行 SmartScreen 会拦一次，点「更多信息 → 仍要运行」。
+
+从源码运行（Windows / macOS / Linux）：
+
 需要 Node.js 24.9 或更新版本。
 
 ```sh
 git clone https://github.com/alexeulabs/dsh-red.git
-cd deepseek-harness
+cd dsh-red
 pnpm install
 pnpm run build
 pnpm dshs web
