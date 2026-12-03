@@ -1,3 +1,5 @@
+<p align="center"><img src="apps/desktop/resources/icon.png" width="120" alt="DSH Special"></p>
+
 # DSH Special
 
 English | [中文](README.zh.md)
