@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/assets/icon-256.png" width="120" alt="DSH Special"></p>
+<p align="center"><img src="docs/assets/icon-ios-256.png" width="120" alt="DSH Special"></p>
 
 # DSH Special
 
