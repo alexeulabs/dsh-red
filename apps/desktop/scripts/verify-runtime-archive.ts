@@ -30,6 +30,9 @@ export async function verifyRuntimeArchive(archivePath: string, expected: Deskto
     if (physical !== undefined && !physical.isFile()) throw new Error(`desktop runtime: unexpected unpacked entry ${path}`)
     if (node.unpacked === true) unpacked.add(join(`${archivePath}.unpacked`, name))
     if (path === 'desktop-runtime.json') return
+    // Matches runtimeFiles(): the vendored plugin deletes its Unix shell helpers while it
+    // prepares the red-team toolkit on Windows, so they stay out of the compared inventory.
+    if (process.platform === 'win32' && path.endsWith('.sh')) return
     const body = await archive.readFile(name)
     // ASAR stores only owner-execute; group/other-only executable files fail the inventory comparison.
     const executable = process.platform !== 'win32' && (physical !== undefined

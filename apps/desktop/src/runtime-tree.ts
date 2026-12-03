@@ -67,6 +67,10 @@ function runtimeFiles(root: string): { path: string; name: string }[] {
       // electron-builder drops placeholder files like .gitkeep when it assembles the ASAR,
       // so keeping them in the inventory makes every packaged build disagree with it.
       if (entry.name === '.gitkeep') continue
+      // The vendored plugin's runtime bootstrap deletes its own Unix shell helpers when it
+      // prepares the red-team toolkit on Windows, so recording them here makes every
+      // packaged build disagree with the tree that survives its smoke run.
+      if (process.platform === 'win32' && entry.name.endsWith('.sh')) continue
       if (entry.isDirectory()) visit(path)
       else if (entry.isFile()) files.push({ path, name })
       else throw new Error(`desktop runtime: unsupported filesystem entry ${name}`)
