@@ -12,6 +12,8 @@ Reconnaissance, footholds, post-exploitation, and reporting in one interface: in
 
 <a id="run"></a>
 
+<p align="center"><img src="docs/assets/ui-main.png" alt="DSH Special main window: sessions, plugin manager, plugin marketplace, terminal, SSH, and the dsh-purge-safe mode selector"></p>
+
 ## Why this build
 
 The official `dsh` is a general-purpose agent harness with sandbox-constrained execution and conservative tools. This build reassembles it for penetration testing:

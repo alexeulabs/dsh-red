@@ -12,6 +12,8 @@
 
 <a id="run"></a>
 
+<p align="center"><img src="docs/assets/ui-main.png" alt="DSH Special 主界面：会话列表、插件管理、插件市场、终端、SSH 与 dsh-purge-safe 模式选择"></p>
+
 ## 为什么是它
 
 官方 `dsh` 是通用 agent harness，执行受沙箱约束、工具偏保守。本版本按渗透场景重新组装：
