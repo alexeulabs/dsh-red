@@ -6,56 +6,56 @@
   en: 182e08b499243635
   zh: 182e08b499243635
 /dsh-special:
-  en: 52ac35c8ef747bfc
+  en: 32c016c55d993e16
   zh: 7ee05bc8d9ae6d2d
-/dsh-special/section:
-  en: bfff981d2de4efcc
+/dsh-special/why-this-build:
+  en: 76aa4be0eabd6c9d
   zh: bfff981d2de4efcc
-/dsh-special/section~2:
-  en: 8dc1bfb21caf1ce4
+/dsh-special/quick-start:
+  en: ccde8b30525c2725
   zh: 8dc1bfb21caf1ce4
-/dsh-special/section~3:
-  en: 0a2457923e6bfe06
+/dsh-special/built-in-capabilities:
+  en: 8be9f564666dbf62
   zh: 0a2457923e6bfe06
-/dsh-special/section/dsh-purge-safe:
-  en: 6874ea7048d00fd0
+/dsh-special/built-in-capabilities/command-cleanup-dsh-purge-safe:
+  en: bed235e3a83e0ac3
   zh: 6874ea7048d00fd0
-/dsh-special/section/section:
-  en: 77ae617e865b9294
+/dsh-special/built-in-capabilities/red-team-console:
+  en: 36dc17d47fec6864
   zh: 77ae617e865b9294
-/dsh-special/section/section~2:
-  en: 817ac9eb1a212f78
+/dsh-special/built-in-capabilities/terminal:
+  en: b32053da76900a6d
   zh: 817ac9eb1a212f78
-/dsh-special/section/ssh:
-  en: a80608a5400359b6
+/dsh-special/built-in-capabilities/ssh:
+  en: b860bac82de9b80e
   zh: a80608a5400359b6
-/dsh-special/section/rea:
-  en: b02577acf037f8cb
+/dsh-special/built-in-capabilities/reverse-engineering-rea:
+  en: 44873bd08c98a151
   zh: b02577acf037f8cb
-/dsh-special/section/section~3:
-  en: 811708be3e51d87b
+/dsh-special/built-in-capabilities/plugin-marketplace:
+  en: d8bb5953d1359052
   zh: 811708be3e51d87b
-/dsh-special/section~4:
-  en: 19b44f0093dae9c8
+/dsh-special/environment-preparation:
+  en: 4408471096e01596
   zh: 19b44f0093dae9c8
-/dsh-special/section~5:
-  en: fb84aea32e636a88
+/dsh-special/permission-levels:
+  en: f9d173458bb6f262
   zh: fb84aea32e636a88
-/dsh-special/section~6:
-  en: e502d0fcd62995b8
+/dsh-special/typical-workflow:
+  en: fb13c3a0a3d3519b
   zh: e502d0fcd62995b8
-/dsh-special/section~7:
-  en: 290903976f68f007
+/dsh-special/isolation:
+  en: f4c22dc665ae2b1c
   zh: 290903976f68f007
-/dsh-special/section~8:
-  en: ea33d791cc9905dd
+/dsh-special/data-locations:
+  en: 669d066abe4de5e1
   zh: ea33d791cc9905dd
-/dsh-special/section~9:
-  en: d70bc0cf88ed6e63
+/dsh-special/development:
+  en: dec337736e719289
   zh: d70bc0cf88ed6e63
-/dsh-special/section~10:
-  en: 1178addd5c4f6c0e
+/dsh-special/scope:
+  en: 3c65d411062fb070
   zh: 1178addd5c4f6c0e
-/dsh-special/section~11:
-  en: 1ac1b049e467897e
+/dsh-special/license:
+  en: 960b635158ef522b
   zh: 1ac1b049e467897e

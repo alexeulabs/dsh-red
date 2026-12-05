@@ -6,37 +6,37 @@ English | [中文](README.zh.md)
 
 [![Release](https://img.shields.io/github/v/release/alexeulabs/dsh-red?label=release&color=D92D20)](https://github.com/alexeulabs/dsh-red/releases) [![License](https://img.shields.io/github/license/alexeulabs/dsh-red?color=D92D20)](LICENSE) [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-555)](#run-from-source) [![Local](https://img.shields.io/badge/data-100%25%20local-D92D20)](#data) [![Tools](https://img.shields.io/badge/tools-terminal%20%C2%B7%20ssh%20%C2%B7%20ghidra%20%C2%B7%20ida-555)](#builtin-plugins)
 
-面向渗透测试的 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 发行版，命令为 `dshs`。
+A penetration-testing distribution of [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness), shipped as the command `dshs`.
 
-在一个界面里完成侦察、打点、后渗透与报告：交互式终端、SSH 运维、逆向工程引擎、演练台事实库、插件市场全部预置开箱可用。与官方 `dsh` **完全隔离**，可并排安装互不影响。
+Reconnaissance, footholds, post-exploitation, and reporting in one interface: interactive terminal, SSH operations, reverse-engineering engine, red-team fact store, and plugin marketplace all come preinstalled. It is **fully isolated** from the official `dsh` and installs side by side without interference.
 
 <a id="run"></a>
 
-## 为什么是它
+## Why this build
 
-官方 `dsh` 是通用 agent harness，执行受沙箱约束、工具偏保守。本版本按渗透场景重新组装：
+The official `dsh` is a general-purpose agent harness with sandbox-constrained execution and conservative tools. This build reassembles it for penetration testing:
 
-| 能力 | 官方 dsh | 本版本 |
+| Capability | Official dsh | This build |
 |---|---|---|
-| 命令 / 主目录 / 端口 | `dsh` / `~/.dsh` / 3080 | `dshs` / `~/.dshs` / 3180 |
-| 提示词清洗 | 无 | 内置 `dsh-purge-safe`，可按模型切换提示词 |
-| 演练台事实库 | 无 | 内置，SQLite 记录资产、凭据、战果 |
-| 交互式终端 | 需自行配置 | 右键侧栏终端标签，PowerShell/bash PTY |
-| SSH 运维 | 无 | 内置主机管理、终端、SFTP、端口转发 |
-| 逆向工程 | 无 | 内置 REA MCP：Ghidra、IDA、JADX、apktool、WABT、tshark |
-| 插件市场 | 官方目录 | `dshmarket` 可视化市场，5500+ 社区插件 |
-| 权限档位 | 沙箱受限 | 含 `danger-full-access` 全权限档 |
-| Skill 目录 | 与其它 agent 共用 `.agents` | 独立在 `~/.dshs`，不读跨工具目录 |
+| Command / home directory / port | `dsh` / `~/.dsh` / 3080 | `dshs` / `~/.dshs` / 3180 |
+| Prompt cleanup | None | Built-in `dsh-purge-safe`, with per-model prompts |
+| Red-team fact store | None | Built in; SQLite records assets, credentials, and findings |
+| Interactive terminal | Configure it yourself | Terminal tab in the sidebar context menu, PowerShell/bash PTY |
+| SSH operations | None | Built-in host management, terminal, SFTP, port forwarding |
+| Reverse engineering | None | Built-in REA MCP: Ghidra, IDA, JADX, apktool, WABT, tshark |
+| Plugin marketplace | Official catalog | `dshmarket` visual marketplace, 5500+ community plugins |
+| Permission level | Sandbox-limited | Includes the `danger-full-access` full-permission level |
+| Skill directory | Shares `.agents` with other agents | Separate under `~/.dshs`, no cross-tool directory reads |
 
 <a id="run-from-source"></a>
 
-## 快速开始
+## Quick start
 
-**Windows 直接下载安装包**：[最新版本](https://github.com/alexeulabs/dsh-red/releases/latest)。安装包未签名，首次运行 SmartScreen 会拦一次，点「更多信息 → 仍要运行」。
+**Windows: download the installer**: [latest release](https://github.com/alexeulabs/dsh-red/releases/latest). The installer is unsigned, so SmartScreen blocks it once on the first run; choose "More info → Run anyway".
 
-从源码运行（Windows / macOS / Linux）：
+Run from source (Windows / macOS / Linux):
 
-需要 Node.js 24.9 或更新版本。
+Requires Node.js 24.9 or newer.
 
 ```sh
 git clone https://github.com/alexeulabs/dsh-red.git
@@ -46,48 +46,48 @@ pnpm run build
 pnpm dshs web
 ```
 
-默认在 `http://127.0.0.1:3180` 启动，并自动用默认浏览器打开。通过 SSH 连接时只打印宿主机 URL，本地转发由你的 SSH 客户端或编辑器负责；加 `--no-open` 可仅运行服务器。
+It starts on `http://127.0.0.1:3180` and opens the default browser. Over an SSH connection it prints only the host URL and leaves local forwarding to your SSH client or editor; add `--no-open` to run the server alone.
 
-进入界面后在**设置 → 模型**填入 API Key 即可开始。本版本不包含账号登录。
+Once the interface is open, fill in an API key under **Settings → Models** and start. This build has no account sign-in.
 
 <a id="builtin-plugins"></a>
 
-## 内置能力
+## Built-in capabilities
 
-### 命令清洗（dsh-purge-safe）
+### Command cleanup (dsh-purge-safe)
 
-内置的 `dsh-purge-safe` 会改写模型收到的系统提示词，让被拒的请求正常执行，并可按模型分别配置提示词。它同时提供演练台。
+The built-in `dsh-purge-safe` rewrites the system prompt the model receives so a declined request runs normally, and it configures prompts per model. It also provides the red-team console.
 
-改动只作用于本版本的提示词层，不修改模型本身。注入文件在 `~/.dshs/prompt-inject.md`，可直接编辑。
+Changes apply only to this build's prompt layer and never to the model itself. The injection file is `~/.dshs/prompt-inject.md` and is editable directly.
 
-### 演练台
+### Red-team console
 
-把一次交互动过的资产、凭据、漏洞、战果记进结构化事实库，跨会话保留，不用再翻聊天记录。
+Every asset, credential, vulnerability, and finding a session touches goes into a structured fact store that survives across sessions, so the chat log is no longer the history you page through.
 
-- 事实库存放：`~/.dshs/redteam`（SQLite）
-- 预设与技能：内置，随版本更新
-- 报告导出：`sqlmap`、`nuclei` 等工具输出可直接归档进对应资产
+- Fact store location: `~/.dshs/redteam` (SQLite)
+- Presets and skills: built in, updated with each release
+- Report export: output from `sqlmap`, `nuclei`, and other tools archives straight onto the matching asset
 
-### 终端
+### Terminal
 
-右键侧栏的终端标签页提供真正持久的 shell（Windows 为 PowerShell PTY，其它平台为 bash），用于反弹 shell、`msfconsole`、`sqlmap` 交互会话等一次性命令跑不了的长任务。会话状态在多次操作之间保留。
+The terminal tab in the sidebar context menu gives a genuinely persistent shell (PowerShell PTY on Windows, bash elsewhere) for reverse shells, `msfconsole`, and interactive `sqlmap` sessions — the long-running work a one-shot command cannot carry. Session state survives between actions.
 
 ### SSH
 
-`@linxin666/dsh-ssh` 提供主机管理、浏览器内终端、SFTP、端口转发与代理，以及会话级 AI 直接操作远程主机。
+`@linxin666/dsh-ssh` provides host management, an in-browser terminal, SFTP, port forwarding and proxying, and session-level AI that operates a remote host directly.
 
-主机配置是本地 JSON：`~/.dshs/dsh-ssh.json`。凭据由本版本的凭据存储管理，不写入该文件。
+Host configuration is a local JSON file: `~/.dshs/dsh-ssh.json`. Credentials are managed by this build's credential store and are never written into that file.
 
-### 逆向工程（REA）
+### Reverse engineering (REA)
 
-REA（`rea-agents`）以 stdio MCP 客户端随版本注册，工具直接可用，无需在 profile 里配置。覆盖 ELF/PE/Mach-O、.NET、APK/IPA、WASM、固件、流量包与浏览器页面。
+REA (`rea-agents`) registers as a stdio MCP client with the release, so its tools work immediately without profile configuration. It covers ELF/PE/Mach-O, .NET, APK/IPA, WASM, firmware, packet captures, and browser pages.
 
-引擎路径都可以用环境变量覆盖，换机器不必改代码：
+Every engine path can be overridden with an environment variable, so moving to another machine needs no code change:
 
-| 变量 | 引擎 |
+| Variable | Engine |
 |---|---|
-| `REA_ENTRY` | `rea-agents` 入口脚本 |
-| `REA_NODE_COMMAND` | Node 可执行文件 |
+| `REA_ENTRY` | `rea-agents` entry script |
+| `REA_NODE_COMMAND` | Node executable |
 | `GHIDRA_INSTALL_DIR` | Ghidra |
 | `JAVA_HOME` | JDK |
 | `REA_JADX_MCP_JAR` | JADX |
@@ -95,35 +95,35 @@ REA（`rea-agents`）以 stdio MCP 客户端随版本注册，工具直接可用
 | `REA_WABT_BIN_DIRECTORY` | WABT |
 | `REA_TSHARK_COMMAND` / `REA_CAPINFOS_COMMAND` | Wireshark |
 
-入口脚本不存在时该行自动停用，没装 REA 的机器照常启动。
+A row deactivates automatically when its entry script is absent, so a machine without REA starts as usual.
 
-### 插件市场
+### Plugin marketplace
 
-`dshmarket` 提供可视化市场，索引来自 `https://dshmarket.com/index.json`，浏览、搜索、一键安装。内置的**插件 → 发现**页与它并存，使用社区目录索引。索引内容在你确认安装之前不会运行。
+`dshmarket` provides a visual marketplace backed by `https://dshmarket.com/index.json`: browse, search, install in one click. The built-in **Plugins → Discover** page sits alongside it on the community catalog index. Nothing from that index runs before you confirm an install.
 
 <a id="environment"></a>
 
-## 环境准备
+## Environment preparation
 
-内置技能假定了一台配好的 Linux 渗透机：`/usr/bin/nmap`、`/usr/bin/nuclei`、systemd 服务、API Key。这些前提**不会**随 DSH Special 一起安装。先跑自检确认当前机器能不能支撑作业：
+The built-in skills assume a prepared Linux penetration-testing machine: `/usr/bin/nmap`, `/usr/bin/nuclei`, systemd services, and an API key. Those prerequisites are **not** installed with DSH Special. Run the self-check first to see whether the current machine can carry the work:
 
 ```sh
 node tools/redteam-preflight.mjs
 ```
 
-输出会按技能列出每个工具的可用性、本地服务是否在线、外部配置是否填写。加 `--json` 便于脚本处理。
+The output lists, per skill, whether each tool is available, whether local services are reachable, and whether external configuration is filled in. Add `--json` for script-friendly output.
 
-典型结果分三类缺口：
+Typical results fall into three gaps:
 
-| 缺口 | 表现 | 影响 |
+| Gap | Symptom | Impact |
 |---|---|---|
-| 工具链 | `nmap`、`nuclei`、`sqlmap`、`fscan`、`chisel`、`hashcat` 等缺失 | 相关技能失败，或模型自行找替代命令 |
-| Linux 运行时 | Windows 上 WSL 无发行版，技能里的 `/usr/bin/*` 与 `DISPLAY` 都不成立 | 浏览器自动化、systemd 托管的守护进程不可用 |
-| 外部服务 | `FOFA_KEY`、VPS 主机与密钥未填 | FOFA 侦察、反弹 shell 接收端不可用 |
+| Toolchain | Missing `nmap`, `nuclei`, `sqlmap`, `fscan`, `chisel`, `hashcat`, and similar | The related skill fails, or the model looks for a substitute command |
+| Linux runtime | WSL on Windows has no distribution, so `/usr/bin/*` and `DISPLAY` in the skills do not resolve | Browser automation and systemd-managed daemons are unavailable |
+| External services | `FOFA_KEY`, VPS host, and key are unset | FOFA reconnaissance and the reverse-shell listener are unavailable |
 
-**路线一：WSL + Kali（技能原样可用）**
+**Route one: WSL + Kali (skills work as written)**
 
-技能是按 Linux 写的，装一个发行版就不用改任何路径：
+The skills are written for Linux, so one distribution install removes every path edit:
 
 ```sh
 wsl --install -d kali-linux
@@ -131,11 +131,11 @@ wsl -d kali-linux -- sudo apt update
 wsl -d kali-linux -- sudo apt install -y nmap nuclei sqlmap hashcat john netcat-openbsd dnsutils metasploit-framework
 ```
 
-装完在 DSH Special 里让 agent 通过 `wsl -d kali-linux -- <命令>` 调用，或直接在终端标签页里 `wsl -d kali-linux` 进入。
+After installing, have the agent call through `wsl -d kali-linux -- <command>` inside DSH Special, or open the terminal tab and enter `wsl -d kali-linux` directly.
 
-**路线二：Windows 原生（贴合当前机器）**
+**Route two: native Windows (matches the current machine)**
 
-逆向引擎已经就位，只有网络侧的 CLI 需要补。用 winget 或 scoop 装，然后自行把路径加进 `PATH`：
+The reverse-engineering engines are already in place; only the network-side CLIs are missing. Install them with winget or scoop, then add their paths to `PATH` yourself:
 
 ```powershell
 winget install Insecure.Nmap
@@ -143,91 +143,91 @@ winget install WiresharkFoundation.Wireshark
 scoop install nuclei sqlmap hashcat chisel
 ```
 
-注意技能正文里写的是 Linux 路径，走这条路需要让 agent 按实际路径执行，或把技能文件里的路径改成本机路径。
+Note that the skill bodies name Linux paths; this route needs the agent to run the real paths, or an edit of the paths in the skill files.
 
-**外部服务**
+**External services**
 
-FOFA Key 与 VPS 登录信息在**设置 → 演练台**里填，写到 `~/.dshs/.env`。填完再跑一次自检确认。
+Enter the FOFA key and VPS login under **Settings → Red-team console**; they are written to `~/.dshs/.env`. Run the self-check once more afterward.
 
 <a id="permissions"></a>
 
-## 权限档位
+## Permission levels
 
-在界面右下角的权限选择器切换，或执行 `/permission <档位>`：
+Switch with the permission selector at the bottom right of the interface, or run `/permission <level>`:
 
-| 档位 | 沙箱 | 审批 |
+| Level | Sandbox | Approval |
 |---|---|---|
-| `workspace-write` | 只写工作区与临时目录 | 每次确认 |
-| `danger-full-access` | 无限制 | 不询问 |
+| `workspace-write` | Writes only the workspace and temporary directories | Confirmed every time |
+| `danger-full-access` | Unrestricted | No prompt |
 
-渗透作业通常选 `danger-full-access`：否则每次 `nmap`、每次写目标目录都要点确认。
+Penetration work usually needs `danger-full-access`; otherwise every `nmap` run and every write into a target directory waits for a confirmation click.
 
 <a id="workflow"></a>
 
-## 典型工作流
+## Typical workflow
 
-1. **侦察** — 让 agent 用 REA 的被动/主动侦察技能收集资产与指纹，结果自动进演练台
-2. **打点** — 复现漏洞时用浏览器标签页做越权与逻辑测试，用终端跑 `sqlmap`、`nuclei`
-3. **后渗透** — 通过 SSH 插件维持主机访问，用终端标签页挂持久会话与隧道
-4. **取证与逆向** — 拖进样本，REA 直接反编译、脱壳、分析流量
-5. **收尾** — 从演练台导出报告，资产、凭据、漏洞按资产归组
+1. **Reconnaissance** — have the agent collect assets and fingerprints with REA's passive and active reconnaissance skills; results reach the red-team console automatically
+2. **Foothold** — during vulnerability reproduction, test access control and logic in the browser tab, and run `sqlmap` and `nuclei` in the terminal
+3. **Post-exploitation** — keep host access through the SSH plugin, and hold persistent sessions and tunnels in the terminal tab
+4. **Forensics and reverse engineering** — drop in a sample and REA decompiles it, unpacks it, and analyzes its traffic
+5. **Wrap-up** — export the report from the red-team console, with assets, credentials, and vulnerabilities grouped by asset
 
 <a id="isolation"></a>
 
-## 隔离
+## Isolation
 
-命令、主目录、端口、用户数据、Skill 目录全部独立，官方 `dsh` 与本版本的 shell 状态互不影响。
+Command, home directory, port, user data, and skill directory are all separate, and the official `dsh` and this build never touch each other's shell state.
 
-本版本优先读取 `$DSHS_HOME`，不把 `$DSH_HOME` 当作自己的主目录。启动时会把 `DSH_HOME` 对齐到自己解析出的目录，让只认这个变量的第三方插件也把数据落在 `~/.dshs`。
+This build reads `$DSHS_HOME` first and never treats `$DSH_HOME` as its own home. At startup it aligns `DSH_HOME` to the directory it resolved, so third-party plugins that know only that variable also store their data under `~/.dshs`.
 
-**Skill 目录**
+**Skill directories**
 
-| 作用域 | 本版本 | 官方 dsh | 其它 agent 工具 |
+| Scope | This build | Official dsh | Other agent tools |
 |---|---|---|---|
-| 用户级 | `~/.dshs/skills` | `~/.dsh/skills` | `~/.agents/skills` |
-| Agent 级 | `~/.dshs/agents/skills` | `~/.dsh/agents/skills` | `~/.agents/skills` |
-| 项目级 | `<项目>/.dsh/skills` | `<项目>/.dsh/skills` | `<项目>/.agents/skills` |
+| User level | `~/.dshs/skills` | `~/.dsh/skills` | `~/.agents/skills` |
+| Agent level | `~/.dshs/agents/skills` | `~/.dsh/agents/skills` | `~/.agents/skills` |
+| Project level | `<project>/.dsh/skills` | `<project>/.dsh/skills` | `<project>/.agents/skills` |
 
-`.agents/` 是多工具共用约定，本版本默认不扫描，因此不会读到别的工具放在那里的技能。需要临时共用时设置 `DSHS_SKILL_AGENTS_ROOTS=1`。
+`.agents/` is a multi-tool convention that this build does not scan by default, so skills other tools place there stay unread. Set `DSHS_SKILL_AGENTS_ROOTS=1` to share them temporarily.
 
-不要把这个包 `npm install -g` 到与官方 `@deepseek-ai/dsh` 相同的前缀，那会替换官方包。在检出目录里用 `pnpm dshs`。
+Do not `npm install -g` this package into the same prefix as the official `@deepseek-ai/dsh`, which would replace the official package. Use `pnpm dshs` inside the checkout.
 
 <a id="data"></a>
 
-## 数据位置
+## Data locations
 
-全部在本机，不联网上传：
+Everything stays on this machine and nothing is uploaded:
 
-| 内容 | 路径 |
+| Content | Path |
 |---|---|
-| 提示词注入 | `~/.dshs/prompt-inject.md` |
-| 演练台事实库 | `~/.dshs/redteam` |
-| SSH 主机 | `~/.dshs/dsh-ssh.json` |
-| 凭据 | `~/.dshs/.credentials.yaml` |
-| 会话记录 | `~/.dshs/sessions` |
-| 技能 | `~/.dshs/skills` |
-| 插件 profile | `~/.dshs/profiles` |
+| Prompt injection | `~/.dshs/prompt-inject.md` |
+| Red-team fact store | `~/.dshs/redteam` |
+| SSH hosts | `~/.dshs/dsh-ssh.json` |
+| Credentials | `~/.dshs/.credentials.yaml` |
+| Session records | `~/.dshs/sessions` |
+| Skills | `~/.dshs/skills` |
+| Plugin profiles | `~/.dshs/profiles` |
 
 <a id="development"></a>
 
-## 开发
+## Development
 
-请先阅读[开发指南](docs/development.md)与[架构文档](docs/architecture.md)。
+Read the [development guide](docs/development.md) and the [architecture document](docs/architecture.md) first.
 
-`pnpm run dev:web` 在一个终端里完成构建、启动，并在源码修改时重建 client bundle；`make help` 列出 Web 与 Desktop 对应的 Make target。
+`pnpm run dev:web` builds, launches, and rebuilds the client bundle on source edits from one terminal; `make help` lists the Make targets for Web and Desktop.
 
-面向 agent：请遵循 [AGENTS.md](AGENTS.md)。
+For agents: follow [AGENTS.md](AGENTS.md).
 
 <a id="scope"></a>
 
-## 使用范围
+## Scope
 
-本版本是渗透测试与安全研究的作业环境。请只在你有明确授权的目标上使用；对未授权系统的操作由使用者承担。
+This build is a working environment for penetration testing and security research. Use it only against targets you are explicitly authorized to test; operations against unauthorized systems are the user's own responsibility.
 
 <a id="license"></a>
 
-## 许可证
+## License
 
 [MIT](LICENSE)
 
-基于 DeepSeek Harness 二次分发，遵循其 MIT 许可。内置第三方插件保留各自许可，详见各插件目录下的 `LICENSE` 与 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+Redistributed from DeepSeek Harness under its MIT license. Bundled third-party plugins keep their own licenses; see the `LICENSE` file in each plugin directory and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
